@@ -35,8 +35,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.jar.Manifest;
 
-import net.fabricmc.loom.util.ZipReprocessorUtil;
-
 import org.gradle.api.Action;
 import org.gradle.api.Task;
 import org.gradle.api.provider.Provider;
