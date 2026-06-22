@@ -3,15 +3,22 @@
 A [Gradle](https://gradle.org/) plugin to setup a deobfuscated development environment for Minecraft mods. Primarily used in the Fabric toolchain.
 
 * Has built in support for tiny mappings (Used by [Yarn](https://github.com/FabricMC/yarn))
-* Utilises the Fernflower and CFR decompilers to generate source code with comments.
+* Utilises the Vineflower and CFR decompilers to generate source code with comments.
 * Designed to support modern versions of Minecraft (Tested with 1.14.4 and upwards)
 * Built in support for IntelliJ IDEA, Eclipse and Visual Studio Code to generate run configurations for Minecraft.
-* Loom targets the latest version of Gradle 7 or newer 
-* Supports Java 16 upwards
+* Loom targets the latest version of Gradle 9 or newer 
+* Supports Java 21 upwards
 
 ## Use Loom to develop mods
 
-To get started developing your own mods please follow the guide on [Setting up a mod development environment](https://fabricmc.net/wiki/tutorial:setup).
+To get started developing your own mods please follow the guide on [Creating a Project](https://docs.fabricmc.net/develop/getting-started/creating-a-project).
+
+### Plugin ids
+
+- `net.fabricmc.fabric-loom`: The base loom plugin, used in unobfuscated environments.
+- `net.fabricmc.fabric-loom-remap`: Same as the base plugin, but includes remapping support.
+- `net.fabricmc.fabric-loom-companion`: Provides loom compatibility for non-loom subprojects.
+- `net.fabricmc.fabric-loom-repositories`: Automatically adds FabricMC and Mojang repositories.
 
 ## Debugging Loom (Only needed if you want to work on Loom itself)
 
@@ -22,9 +29,9 @@ _This guide assumes you are using IntelliJ IDEA, other IDE's have not been teste
 3. Prepare a project for using the local version of Loom:
    * A good starting point is to clone the [fabric-example-mod](https://github.com/FabricMC/fabric-example-mod) into your working directory
    * Add `mavenLocal()` to the repositories:
-     * If you're using `id 'fabric-loom'` inside `plugins`, the correct `repositories` block is inside `pluginManagement` in settings.gradle
+     * If you're using `id 'net.fabricmc.fabric-loom'` inside `plugins`, the correct `repositories` block is inside `pluginManagement` in settings.gradle
      * If you're using `apply plugin:` for Loom, the correct `repositories` block is inside `buildscript` in build.gradle
-   * Change the loom version to `0.6.local`. For example `id 'fabric-loom' version '0.6.local'`
+   * Change the loom version to `1.17.local`. For example `id 'net.fabricmc.fabric-loom' version '1.17.local'`
 4. Create a Gradle run configuration:
    * Set the Gradle project path to the project you have just configured above
    * Set some tasks to run, such as `clean build` you can change these to suit your needs.
